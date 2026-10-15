@@ -21,4 +21,5 @@ Allow: /
 User-agent: ClaudeBot
 Allow: /
 
-Sitemap: https://azhur-studio.ru/sitemap.xml
+Sitemap: https://xn--80aifj4ajhigd.xn--p1ai/sitemap.xml
+Host: https://xn--80aifj4ajhigd.xn--p1ai

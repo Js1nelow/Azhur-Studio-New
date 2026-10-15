@@ -48,7 +48,7 @@ export function FloatingContactWidget({ onOpenCalculator: _ }: FloatingContactWi
       'FN:Олег Мысягин',
       'ORG:Azhur Studio',
       'TEL;TYPE=CELL,VOICE:+79253131799',
-      'URL:https://azhur-studio.ru',
+      'URL:https://ажур-студио.рф',
       'END:VCARD'
     ].join('\r\n');
 
