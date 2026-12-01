@@ -2,6 +2,7 @@ import { useState, useEffect, useRef } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { ArrowUpRight, X, Play, ChevronLeft, ChevronRight } from 'lucide-react';
 import { LazyVideo } from './LazyVideo';
+import { assetUrl } from '../utils/assets';
 
 interface WorksBentoProps {
   onOpenCalculator: (service?: string) => void;
@@ -27,9 +28,9 @@ const bentoItems: BentoItem[] = [
     title: "Парящий потолок с дизайнерским освещением",
     location: "Лобня",
     used: "Полотно Teqtum Euro, профиль Flexy Borzz Fly Max, встраиваемый карниз Flexy Borzz P45",
-    thumbnailVideo: "/new_image_azhur/lobnya_preview.mp4",
-    fullVideo: "/new_image_azhur/lobnya.mp4",
-    poster: "/new_image_azhur/lobnya_poster.webp",
+    thumbnailVideo: assetUrl("new_image_azhur/lobnya_preview.mp4"),
+    fullVideo: assetUrl("new_image_azhur/lobnya.mp4"),
+    poster: assetUrl("new_image_azhur/lobnya_poster.webp"),
     galleryImages: [],
     gridClass: "sm:col-span-2 lg:col-span-2 lg:row-span-2 h-[340px] sm:h-[400px] lg:h-[580px]",
     serviceName: "Натяжные потолки"
@@ -39,9 +40,9 @@ const bentoItems: BentoItem[] = [
     title: "Теневое примыкание в частном доме",
     location: "Озерецкое",
     used: "Потолки MSD Evolution, теневое примыкание EuroKraab X, встраиваемые карнизы ПК14",
-    thumbnailVideo: "/new_image_azhur/ozereckoe_preview.mp4",
-    fullVideo: "/new_image_azhur/ozereckoe.mp4",
-    poster: "/new_image_azhur/ozereckoe_poster.webp",
+    thumbnailVideo: assetUrl("new_image_azhur/ozereckoe_preview.mp4"),
+    fullVideo: assetUrl("new_image_azhur/ozereckoe.mp4"),
+    poster: assetUrl("new_image_azhur/ozereckoe_poster.webp"),
     galleryImages: [],
     gridClass: "sm:col-span-1 lg:col-span-1 lg:row-span-1 h-[240px] sm:h-[280px]",
     serviceName: "Теневой профиль"
@@ -51,9 +52,9 @@ const bentoItems: BentoItem[] = [
     title: "Парящий потолок с магнитными треками",
     location: "Звенигород",
     used: "Теневой профиль EuroKraab 2.0, парящий Flexy Borz Fly Max, ниши под электрокарнизы Lumfer PDK60, встраиваемые магнитные треки",
-    thumbnailVideo: "/new_image_azhur/zvenigorod_preview.mp4",
-    fullVideo: "/new_image_azhur/zvenigorod.mp4",
-    poster: "/new_image_azhur/zvenigorod_poster.webp",
+    thumbnailVideo: assetUrl("new_image_azhur/zvenigorod_preview.mp4"),
+    fullVideo: assetUrl("new_image_azhur/zvenigorod.mp4"),
+    poster: assetUrl("new_image_azhur/zvenigorod_poster.webp"),
     galleryImages: [],
     gridClass: "sm:col-span-1 lg:col-span-1 lg:row-span-1 h-[240px] sm:h-[280px]",
     serviceName: "Карнизные решения"
@@ -63,9 +64,9 @@ const bentoItems: BentoItem[] = [
     title: "Классика и современность в одном решении",
     location: "Клинский район",
     used: "Плёнка ПВХ Bauf 270, теневое и парящее примыкания к стенам",
-    thumbnailVideo: "/new_image_azhur/klinskiy_preview.mp4",
-    fullVideo: "/new_image_azhur/klinskiy.mp4",
-    poster: "/new_image_azhur/klinskiy_poster.webp",
+    thumbnailVideo: assetUrl("new_image_azhur/klinskiy_preview.mp4"),
+    fullVideo: assetUrl("new_image_azhur/klinskiy.mp4"),
+    poster: assetUrl("new_image_azhur/klinskiy_poster.webp"),
     galleryImages: [],
     gridClass: "sm:col-span-2 lg:col-span-2 lg:row-span-1 h-[240px] sm:h-[280px]",
     serviceName: "Световые линии и треки"
@@ -75,15 +76,15 @@ const bentoItems: BentoItem[] = [
     title: "Стильная спальня с нишей для штор",
     location: "Москва, ул. Нежинская",
     used: "Потолок ПВХ Bauf 270, теневое примыкание EuroKraab, ниша для штор Lumfer PDK100",
-    thumbnailVideo: "/new_image_azhur/nezhinskaya/1_preview.mp4",
-    fullVideo: "/new_image_azhur/nezhinskaya/1.mp4",
-    poster: "/new_image_azhur/nezhinskaya/1_poster.webp",
+    thumbnailVideo: assetUrl("new_image_azhur/nezhinskaya/1_preview.mp4"),
+    fullVideo: assetUrl("new_image_azhur/nezhinskaya/1.mp4"),
+    poster: assetUrl("new_image_azhur/nezhinskaya/1_poster.webp"),
     galleryImages: [
-      "/new_image_azhur/nezhinskaya/1.webp",
-      "/new_image_azhur/nezhinskaya/2.webp",
-      "/new_image_azhur/nezhinskaya/3.webp",
-      "/new_image_azhur/nezhinskaya/4.webp",
-      "/new_image_azhur/nezhinskaya/5.webp"
+      assetUrl("new_image_azhur/nezhinskaya/1.webp"),
+      assetUrl("new_image_azhur/nezhinskaya/2.webp"),
+      assetUrl("new_image_azhur/nezhinskaya/3.webp"),
+      assetUrl("new_image_azhur/nezhinskaya/4.webp"),
+      assetUrl("new_image_azhur/nezhinskaya/5.webp")
     ],
     gridClass: "sm:col-span-2 lg:col-span-4 lg:row-span-1 h-[260px] sm:h-[300px]",
     serviceName: "Натяжные потолки"

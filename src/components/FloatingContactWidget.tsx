@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { X, MessageSquare } from 'lucide-react';
 import { reachMetrikaGoal } from './YandexMetrika';
+import { assetUrl } from '../utils/assets';
 
 interface FloatingContactWidgetProps {
   onOpenCalculator?: (service?: string) => void;
@@ -118,7 +119,7 @@ export function FloatingContactWidget({ onOpenCalculator: _ }: FloatingContactWi
               <div className="w-24 h-24 sm:w-28 sm:h-28 mx-auto rounded-full overflow-hidden mb-4 border-2 border-stone-200/90 bg-stone-100 shadow-sm">
                 {!imgError ? (
                   <img
-                    src="/azhur/photo/hero.webp"
+                    src={assetUrl('azhur/photo/hero.webp')}
                     alt="Олег Мысягин"
                     onError={() => setImgError(true)}
                     className="w-full h-full object-cover object-top"

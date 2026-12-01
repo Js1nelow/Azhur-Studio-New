@@ -1,5 +1,6 @@
 import { motion } from 'motion/react';
 import { Award, ShieldCheck, Users } from 'lucide-react';
+import { assetUrl } from '../utils/assets';
 
 export function AboutBlock() {
   const stats = [
@@ -26,7 +27,7 @@ export function AboutBlock() {
               className="relative w-full max-w-[420px] rounded-2xl overflow-hidden border border-stone-200/90 shadow-[0_16px_40px_rgba(0,0,0,0.06)] bg-white"
             >
               <img
-                src="/azhur/photo/o_nas.webp"
+                src={assetUrl('azhur/photo/o_nas.webp')}
                 alt="Олег Мысягин — основатель студии Ажур"
                 className="w-full aspect-[3/4] object-cover"
               />

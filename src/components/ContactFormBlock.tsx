@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { Phone, Calculator, Ruler, CheckCircle, ArrowRight } from 'lucide-react';
 import { reachMetrikaGoal } from './YandexMetrika';
+import { submitLead } from '../api/leads';
 import { PrivacyConsent } from './PrivacyConsent';
 import { usePhoneInput } from '../hooks/usePhoneInput';
 
@@ -10,51 +11,40 @@ export function ContactFormBlock() {
   const { phone, handlePhoneChange, isPhoneValid, resetPhone } = usePhoneInput();
   const [comment, setComment] = useState('');
   const [honeypotValue, setHoneypotValue] = useState('');
+  const [isAgreed, setIsAgreed] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSubmitted, setIsSubmitted] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!phone) return;
+    if (!phone || !isAgreed) return;
     if (honeypotValue) return;
 
     setIsSubmitting(true);
     setError(null);
     
-    try {
-      const response = await fetch('/api/send-lead', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ 
-          name, 
-          phone, 
-          comment,
-          source: 'Блок контактов'
-        })
-      });
-      
-      const data = await response.json().catch(() => null);
+    const result = await submitLead({
+      name,
+      phone,
+      comment,
+      source: 'Блок контактов',
+    });
 
-      if (response.ok && data?.success) {
-        reachMetrikaGoal('lead_form_success');
-        reachMetrikaGoal('lead_submit');
-        reachMetrikaGoal('lead_contact');
-        setIsSubmitted(true);
-        setName('');
-        resetPhone();
-        setComment('');
-      } else {
-        const errorMsg = data?.error || 'Не удалось отправить заявку. Попробуйте позже.';
-        console.error(errorMsg);
-        setError(errorMsg);
-      }
-    } catch (err) {
-      console.error('Network error:', err);
-      setError('Ошибка сети. Проверьте подключение и попробуйте снова.');
-    } finally {
-      setIsSubmitting(false);
+    if (result.ok) {
+      reachMetrikaGoal('lead_form_success');
+      reachMetrikaGoal('lead_submit');
+      reachMetrikaGoal('lead_contact');
+      setIsSubmitted(true);
+      setName('');
+      resetPhone();
+      setComment('');
+      setIsAgreed(false);
+    } else {
+      setError(result.error || 'Не удалось отправить заявку. Попробуйте позже.');
     }
+
+    setIsSubmitting(false);
   };
 
   const features = [
@@ -186,7 +176,10 @@ export function ContactFormBlock() {
                     </div>
 
                     {/* Privacy */}
-                    <PrivacyConsent />
+                    <PrivacyConsent
+                      checked={isAgreed}
+                      onChange={(e) => setIsAgreed(e.target.checked)}
+                    />
 
                     {/* Submit Button */}
                     <button

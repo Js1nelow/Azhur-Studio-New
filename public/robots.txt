@@ -8,18 +8,4 @@ Allow: /
 User-agent: Googlebot
 Allow: /
 
-# AI Crawlers (Яндекс Нейро, Gemini, ChatGPT, Perplexity)
-User-agent: Google-Extended
-Allow: /
-
-User-agent: GPTBot
-Allow: /
-
-User-agent: PerplexityBot
-Allow: /
-
-User-agent: ClaudeBot
-Allow: /
-
-Sitemap: https://xn--80aifj4ajhigd.xn--p1ai/sitemap.xml
-Host: https://xn--80aifj4ajhigd.xn--p1ai
+Sitemap: https://js1nelow.github.io/Azhur-Studio-New/sitemap.xml

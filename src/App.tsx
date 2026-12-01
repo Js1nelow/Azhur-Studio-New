@@ -26,7 +26,7 @@ export default function App() {
   };
 
   return (
-    <BrowserRouter>
+    <BrowserRouter basename={import.meta.env.BASE_URL}>
       <YandexMetrika />
       <TransitionProvider>
         <div className="min-h-screen bg-[#FAF9F6] text-slate-900 selection:bg-brand-red selection:text-white overflow-x-hidden">

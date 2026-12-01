@@ -1,5 +1,6 @@
 import { motion } from 'motion/react';
 import { Calculator, MessageSquare } from 'lucide-react';
+import { assetUrl } from '../utils/assets';
 import { reachMetrikaGoal } from './YandexMetrika';
 
 interface HeroBlockProps {
@@ -25,7 +26,7 @@ export function HeroBlock({ onOpenCalculator }: HeroBlockProps) {
       {/* Background Interior Layer (Real Azhur ceiling project - VISIBLE & VIBRANT) */}
       <div className="absolute inset-0 pointer-events-none overflow-hidden select-none">
         <img
-          src="/new_image_azhur/nezhinskaya/4.webp"
+          src={assetUrl('new_image_azhur/nezhinskaya/4.webp')}
           alt="Готовый натяжной потолок с трековым светом"
           className="w-full h-full object-cover object-[75%_35%] opacity-75 md:opacity-85 scale-100"
         />
@@ -123,7 +124,7 @@ export function HeroBlock({ onOpenCalculator }: HeroBlockProps) {
             >
               <div className="relative rounded-2xl overflow-hidden border border-stone-200/90 bg-white/95 backdrop-blur-md shadow-[0_20px_50px_rgba(0,0,0,0.08),0_10px_25px_rgba(224,90,43,0.05)]">
                 <img
-                  src="/azhur/photo/hero.webp"
+                  src={assetUrl('azhur/photo/hero.webp')}
                   alt="Олег Мысягин — ведущий специалист"
                   className="w-full aspect-[4/5] object-cover object-top"
                   loading="eager"

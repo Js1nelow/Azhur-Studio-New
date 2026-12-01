@@ -3,6 +3,7 @@ import { motion, AnimatePresence } from 'motion/react';
 import { Handshake, Calculator, MessageSquare, MapPin, ArrowRight, CheckCircle, ArrowLeft } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { reachMetrikaGoal } from '../components/YandexMetrika';
+import { submitLead } from '../api/leads';
 import { PrivacyConsent } from '../components/PrivacyConsent';
 import { usePhoneInput } from '../hooks/usePhoneInput';
 
@@ -10,6 +11,7 @@ export function Partners() {
   const [name, setName] = useState('');
   const { phone, handlePhoneChange, isPhoneValid, resetPhone } = usePhoneInput();
   const [honeypotValue, setHoneypotValue] = useState('');
+  const [isAgreed, setIsAgreed] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSubmitted, setIsSubmitted] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -20,44 +22,32 @@ export function Partners() {
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!phone) return;
+    if (!phone || !isAgreed) return;
     if (honeypotValue) return;
 
     setIsSubmitting(true);
     setError(null);
     
-    try {
-      const response = await fetch('/api/send-lead', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ 
-          name, 
-          phone, 
-          source: 'Страница Партнерам'
-        })
-      });
-      
-      const data = await response.json().catch(() => null);
+    const result = await submitLead({
+      name,
+      phone,
+      source: 'Страница Партнерам',
+    });
 
-      if (response.ok && data?.success) {
-        reachMetrikaGoal('lead_form_success');
-        reachMetrikaGoal('lead_submit');
-        reachMetrikaGoal('lead_partners');
-        setIsSubmitted(true);
-        setName('');
-        resetPhone();
-        setHoneypotValue('');
-      } else {
-        const errorMsg = data?.error || 'Не удалось отправить заявку. Попробуйте позже.';
-        console.error(errorMsg);
-        setError(errorMsg);
-      }
-    } catch (err) {
-      console.error('Network error:', err);
-      setError('Ошибка сети. Проверьте подключение и попробуйте снова.');
-    } finally {
-      setIsSubmitting(false);
+    if (result.ok) {
+      reachMetrikaGoal('lead_form_success');
+      reachMetrikaGoal('lead_submit');
+      reachMetrikaGoal('lead_partners');
+      setIsSubmitted(true);
+      setName('');
+      resetPhone();
+      setHoneypotValue('');
+      setIsAgreed(false);
+    } else {
+      setError(result.error || 'Не удалось отправить заявку. Попробуйте позже.');
     }
+
+    setIsSubmitting(false);
   };
 
   const cards = [
@@ -187,7 +177,10 @@ export function Partners() {
                 </div>
 
                 <div className="pt-2">
-                  <PrivacyConsent />
+                  <PrivacyConsent
+                    checked={isAgreed}
+                    onChange={(e) => setIsAgreed(e.target.checked)}
+                  />
                 </div>
 
                 <button

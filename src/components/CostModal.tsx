@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { X, CheckCircle, Calculator, ArrowRight } from 'lucide-react';
 import { reachMetrikaGoal } from './YandexMetrika';
+import { submitLead } from '../api/leads';
 import { PrivacyConsent } from './PrivacyConsent';
 import { usePhoneInput } from '../hooks/usePhoneInput';
 
@@ -17,6 +18,7 @@ export function CostModal({ isOpen, onClose, selectedService }: CostModalProps) 
   const [name, setName] = useState('');
   const { phone, handlePhoneChange, isPhoneValid, resetPhone } = usePhoneInput();
   const [honeypotValue, setHoneypotValue] = useState('');
+  const [isAgreed, setIsAgreed] = useState(false);
   const [isSubmitted, setIsSubmitted] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -39,48 +41,36 @@ export function CostModal({ isOpen, onClose, selectedService }: CostModalProps) 
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!phone) return;
+    if (!phone || !isAgreed) return;
     if (honeypotValue) return;
 
     setIsSubmitting(true);
     setError(null);
     
-    try {
-      const response = await fetch('/api/send-lead', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ 
-          name, 
-          phone, 
-          source: 'Модальное окно расчёта',
-          details: `Интересует: ${services.join(', ')}. Площадь: ${area} м²`
-        })
-      });
-      
-      const data = await response.json().catch(() => null);
+    const result = await submitLead({
+      name,
+      phone,
+      source: 'Модальное окно расчёта',
+      details: `Интересует: ${services.join(', ')}. Площадь: ${area} м²`,
+    });
 
-      if (response.ok && data?.success) {
-        reachMetrikaGoal('lead_form_success');
-        reachMetrikaGoal('lead_submit');
-        reachMetrikaGoal('lead_calculator');
-        setIsSubmitted(true);
-      } else {
-        const errorMsg = data?.error || 'Не удалось отправить заявку. Попробуйте позже.';
-        console.error(errorMsg);
-        setError(errorMsg);
-      }
-    } catch (err) {
-      console.error('Network error:', err);
-      setError('Ошибка сети. Проверьте подключение и попробуйте снова.');
-    } finally {
-      setIsSubmitting(false);
+    if (result.ok) {
+      reachMetrikaGoal('lead_form_success');
+      reachMetrikaGoal('lead_submit');
+      reachMetrikaGoal('lead_calculator');
+      setIsSubmitted(true);
+    } else {
+      setError(result.error || 'Не удалось отправить заявку. Попробуйте позже.');
     }
+
+    setIsSubmitting(false);
   };
 
   const handleReset = () => {
     setName('');
     resetPhone();
     setHoneypotValue('');
+    setIsAgreed(false);
     setIsSubmitted(false);
     setError(null);
     onClose();
@@ -235,7 +225,10 @@ export function CostModal({ isOpen, onClose, selectedService }: CostModalProps) 
                   </div>
 
                   {/* Privacy Consent */}
-                  <PrivacyConsent />
+                  <PrivacyConsent
+                    checked={isAgreed}
+                    onChange={(e) => setIsAgreed(e.target.checked)}
+                  />
 
                   {/* Submit Button */}
                   <button
