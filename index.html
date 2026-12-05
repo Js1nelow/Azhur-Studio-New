@@ -35,8 +35,9 @@
     <!-- Priority LCP Image Preload -->
     <link rel="preload" as="image" href="%BASE_URL%azhur/photo/hero.webp" fetchpriority="high" type="image/webp" />
 
-    <!-- Favicon -->
+    <!-- Favicon & AI Discovery -->
     <link rel="icon" type="image/svg+xml" href="%BASE_URL%assets/icons/favicon.svg" />
+    <link rel="alternate" type="text/plain" href="/llms.txt" title="LLMs Context" />
 
     <!-- Yandex.Metrika counter -->
     <script type="text/javascript">
@@ -65,12 +66,35 @@
       "name": "Ажур Студия — Натяжные потолки",
       "alternateName": ["Azhur Studio", "Студия потолков Ажур"],
       "url": "https://xn--80aifj4ajhigd.xn--p1ai",
-      "logo": "https://xn--80aifj4ajhigd.xn--p1ai/favicon.svg",
+      "logo": "https://xn--80aifj4ajhigd.xn--p1ai/assets/icons/favicon.svg",
       "image": "https://xn--80aifj4ajhigd.xn--p1ai/azhur/photo/hero.webp",
-      "description": "Монтаж натяжных потолков премиум-класса в Москве и Подмосковье. Теневой профиль EuroKRAAB, парящие линии, карнизные ниши, трековое освещение. Фиксированная смета, 10 лет гарантии.",
+      "description": "Монтаж натяжных потолков премиум-класса в Москве и Подмосковье от 990 руб./м². Теневой профиль EuroKRAAB, парящие линии, карнизные ниши, трековое освещение. Фиксированная смета, 10 лет гарантии.",
       "telephone": "+79253131799",
       "email": "info@azhur-studio.ru",
-      "priceRange": "₽₽",
+      "priceRange": "от 990 ₽/м²",
+      "hasOfferCatalog": {
+        "@type": "OfferCatalog",
+        "name": "Услуги монтажа натяжных потолков",
+        "itemListElement": [
+          {
+            "@type": "Offer",
+            "itemOffered": { "@type": "Service", "name": "Матовые и сатиновые натяжные потолки (Bauf, Teqtum, MSD)" },
+            "priceSpecification": { "@type": "UnitPriceSpecification", "price": "990", "priceCurrency": "RUB", "unitText": "м²" }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": { "@type": "Service", "name": "Теневые натяжные потолки EuroKRAAB и Lumfer" }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": { "@type": "Service", "name": "Парящие потолки, световые линии и магнитные треки 48V" }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": { "@type": "Service", "name": "Скрытые карнизные ниши для штор (ПК14, Flexy, Lumfer)" }
+          }
+        ]
+      },
       "founder": {
         "@type": "Person",
         "name": "Олег Мысягин",

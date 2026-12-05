@@ -1,11 +1,42 @@
 User-agent: *
 Allow: /
 
-# Search Engines
+# Search Engines (Яндекс, Google)
 User-agent: Yandex
 Allow: /
 
+User-agent: YandexAdditional
+Allow: /
+
 User-agent: Googlebot
+Allow: /
+
+# AI Search & Neural Assistants (Яндекс Нейро, Gemini, ChatGPT, Perplexity, Claude)
+User-agent: Google-Extended
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: GPTBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Perplexity-User
+Allow: /
+
+User-agent: Claude-SearchBot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: Applebot-Extended
 Allow: /
 
 Sitemap: https://xn--80aifj4ajhigd.xn--p1ai/sitemap.xml
