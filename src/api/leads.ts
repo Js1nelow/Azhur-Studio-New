@@ -1,4 +1,4 @@
-export const API_ENDPOINT = "https://api.xn--80aifj4ajhigd.xn--p1ai/send.php";
+export const API_ENDPOINT = "https://functions.yandexcloud.net/d4e1rhnmikr09ie51ce4";
 
 export const COUNTER_ID: string | number =
   (typeof window !== 'undefined' &&
