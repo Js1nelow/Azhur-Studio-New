@@ -18,10 +18,11 @@ $GITHUB_PAGES_ORIGIN = 'https://js1nelow.github.io';
 // Дополнительный собственный домен (если подключите к GitHub Pages позже)
 $ALLOWED_ORIGINS = [
     $GITHUB_PAGES_ORIGIN,
-    'https://xn--80aifj4ajhigd.xn--p1ai', // https://ажур-студио.рф
+    'https://xn--80aifj4ajhigd.xn--p1ai',     // https://ажурстудио.рф
+    'https://www.xn--80aifj4ajhigd.xn--p1ai', // https://www.ажурстудио.рф
 ];
 
-// Параметры подключения к MySQL на российском хостинге (Beget / SpaceWeb и др.)
+// Параметры подключения к MySQL на российском хостинге (Sprinthost / Beget и др.)
 $DB_HOST    = 'localhost';
 $DB_NAME    = 'YOUR_DB_NAME';
 $DB_USER    = 'YOUR_DB_USER';
@@ -31,6 +32,7 @@ $DB_CHARSET = 'utf8mb4';
 // Параметры бота мессенджера MAX
 $MAX_BOT_TOKEN = 'YOUR_MAX_BOT_TOKEN';
 $MAX_USER_ID   = 'YOUR_MAX_USER_ID';
+$MAX_USER_ID_2 = ''; // Необязательно: второй получатель в MAX (например, ID второго мастера)
 
 // =====================================================================
 // УТИЛИТЫ ОТВЕТА И CORS
@@ -186,29 +188,35 @@ if ($comment !== '') {
 $messageText = implode("\n", $lines);
 
 $maxNotified = false;
-if ($MAX_BOT_TOKEN !== 'YOUR_MAX_BOT_TOKEN' && $MAX_USER_ID !== 'YOUR_MAX_USER_ID') {
-    $maxUrl = 'https://platform-api.max.ru/messages?user_id=' . rawurlencode($MAX_USER_ID);
-    $ch = curl_init($maxUrl);
-    curl_setopt_array($ch, [
-        CURLOPT_POST           => true,
-        CURLOPT_RETURNTRANSFER => true,
-        CURLOPT_TIMEOUT        => 10,
-        CURLOPT_HTTPHEADER     => [
-            'Content-Type: application/json',
-            'Authorization: ' . $MAX_BOT_TOKEN,
-        ],
-        CURLOPT_POSTFIELDS     => json_encode(['text' => $messageText], JSON_UNESCAPED_UNICODE),
-    ]);
+$maxRecipients = array_values(array_filter([$MAX_USER_ID, $MAX_USER_ID_2], static function ($id) {
+    return is_string($id) && $id !== '' && $id !== 'YOUR_MAX_USER_ID';
+}));
 
-    $maxResponse = curl_exec($ch);
-    $maxHttpCode = (int)curl_getinfo($ch, CURLINFO_HTTP_CODE);
-    $curlErr     = curl_error($ch);
-    curl_close($ch);
+if ($MAX_BOT_TOKEN !== 'YOUR_MAX_BOT_TOKEN' && count($maxRecipients) > 0) {
+    foreach ($maxRecipients as $recipientId) {
+        $maxUrl = 'https://platform-api.max.ru/messages?user_id=' . rawurlencode($recipientId);
+        $ch = curl_init($maxUrl);
+        curl_setopt_array($ch, [
+            CURLOPT_POST           => true,
+            CURLOPT_RETURNTRANSFER => true,
+            CURLOPT_TIMEOUT        => 10,
+            CURLOPT_HTTPHEADER     => [
+                'Content-Type: application/json',
+                'Authorization: ' . $MAX_BOT_TOKEN,
+            ],
+            CURLOPT_POSTFIELDS     => json_encode(['text' => $messageText], JSON_UNESCAPED_UNICODE),
+        ]);
 
-    if ($curlErr !== '' || $maxHttpCode < 200 || $maxHttpCode >= 300) {
-        error_log("[azhur-send.php] MAX API error (HTTP {$maxHttpCode}): {$curlErr} {$maxResponse}");
-    } else {
-        $maxNotified = true;
+        $maxResponse = curl_exec($ch);
+        $maxHttpCode = (int)curl_getinfo($ch, CURLINFO_HTTP_CODE);
+        $curlErr     = curl_error($ch);
+        curl_close($ch);
+
+        if ($curlErr !== '' || $maxHttpCode < 200 || $maxHttpCode >= 300) {
+            error_log("[azhur-send.php] MAX API error [{$recipientId}] (HTTP {$maxHttpCode}): {$curlErr} {$maxResponse}");
+        } else {
+            $maxNotified = true;
+        }
     }
 }
 
