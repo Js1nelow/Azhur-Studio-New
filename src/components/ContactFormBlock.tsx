@@ -16,9 +16,11 @@ export function ContactFormBlock() {
   const [isSubmitted, setIsSubmitted] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
+  const canSubmit = isPhoneValid && isAgreed;
+
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!phone || !isAgreed) return;
+    if (!canSubmit) return;
     if (honeypotValue) return;
 
     setIsSubmitting(true);
@@ -184,10 +186,10 @@ export function ContactFormBlock() {
                     {/* Submit Button */}
                     <button
                       type="submit"
-                      disabled={isSubmitting || !isPhoneValid}
-                      className={`w-full py-4 rounded-lg font-semibold text-sm transition-all flex items-center justify-center gap-2 cursor-pointer shadow-sm ${
-                        isPhoneValid
-                          ? 'bg-brand-red hover:bg-brand-red-hover text-white hover:shadow-md'
+                      disabled={isSubmitting || !canSubmit}
+                      className={`w-full py-4 rounded-lg font-semibold text-sm transition-all flex items-center justify-center gap-2 shadow-sm ${
+                        canSubmit
+                          ? 'bg-brand-red hover:bg-brand-red-hover text-white hover:shadow-md cursor-pointer'
                           : 'bg-gray-200 text-gray-400 cursor-not-allowed'
                       }`}
                     >

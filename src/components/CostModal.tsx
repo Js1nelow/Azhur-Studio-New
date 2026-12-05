@@ -12,6 +12,33 @@ interface CostModalProps {
   selectedService?: string;
 }
 
+const SERVICE_SURCHARGES: Record<string, [number, number]> = {
+  'Теневой профиль': [500, 800],
+  'Карнизные решения': [250, 450],
+  'Световые линии и треки': [450, 850],
+};
+
+function calculateEstimate(services: string[], area: number): [number, number] {
+  let minRate = 990;
+  let maxRate = 1450;
+
+  for (const service of services) {
+    const extra = SERVICE_SURCHARGES[service];
+    if (extra) {
+      minRate += extra[0];
+      maxRate += extra[1];
+    }
+  }
+
+  const minPrice = Math.round((minRate * area) / 100) * 100;
+  const maxPrice = Math.round((maxRate * area) / 100) * 100;
+  return [minPrice, maxPrice];
+}
+
+function formatRub(amount: number): string {
+  return amount.toLocaleString('ru-RU');
+}
+
 export function CostModal({ isOpen, onClose, selectedService }: CostModalProps) {
   const [services, setServices] = useState<string[]>(['Натяжные потолки']);
   const [area, setArea] = useState<number>(20);
@@ -39,9 +66,12 @@ export function CostModal({ isOpen, onClose, selectedService }: CostModalProps) 
     }
   };
 
+  const [minEstimate, maxEstimate] = calculateEstimate(services, area);
+  const canSubmit = isPhoneValid && isAgreed;
+
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!phone || !isAgreed) return;
+    if (!canSubmit) return;
     if (honeypotValue) return;
 
     setIsSubmitting(true);
@@ -51,7 +81,7 @@ export function CostModal({ isOpen, onClose, selectedService }: CostModalProps) 
       name,
       phone,
       source: 'Модальное окно расчёта',
-      details: `Интересует: ${services.join(', ')}. Площадь: ${area} м²`,
+      details: `Интересует: ${services.join(', ')}. Площадь: ${area} м². Ориентир: ${formatRub(minEstimate)} – ${formatRub(maxEstimate)} ₽`,
     });
 
     if (result.ok) {
@@ -195,6 +225,21 @@ export function CostModal({ isOpen, onClose, selectedService }: CostModalProps) 
                     </div>
                   </div>
 
+                  {/* Live Estimate Range */}
+                  <div className="rounded-xl bg-[#FAF9F6] border border-orange-200/80 px-4 py-3 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1.5">
+                    <div>
+                      <div className="text-[11px] font-semibold uppercase tracking-wider text-gray-500">
+                        Ориентировочная стоимость
+                      </div>
+                      <div className="text-[11px] text-gray-500 mt-0.5">
+                        Точную смету до рубля фиксируем на замере
+                      </div>
+                    </div>
+                    <div className="text-lg sm:text-xl font-extrabold text-brand-red whitespace-nowrap">
+                      {formatRub(minEstimate)} – {formatRub(maxEstimate)} ₽
+                    </div>
+                  </div>
+
                   {/* Contact Fields */}
                   <div className="space-y-3 pt-1">
                     <div>
@@ -233,10 +278,10 @@ export function CostModal({ isOpen, onClose, selectedService }: CostModalProps) 
                   {/* Submit Button */}
                   <button
                     type="submit"
-                    disabled={isSubmitting || !isPhoneValid}
-                    className={`w-full py-3.5 rounded-xl font-semibold text-sm transition-all flex items-center justify-center gap-2 cursor-pointer shadow-sm ${
-                      isPhoneValid
-                        ? 'bg-brand-red hover:bg-brand-red-hover text-white hover:shadow-md'
+                    disabled={isSubmitting || !canSubmit}
+                    className={`w-full py-3.5 rounded-xl font-semibold text-sm transition-all flex items-center justify-center gap-2 shadow-sm ${
+                      canSubmit
+                        ? 'bg-brand-red hover:bg-brand-red-hover text-white hover:shadow-md cursor-pointer'
                         : 'bg-gray-200 text-gray-400 cursor-not-allowed'
                     }`}
                   >

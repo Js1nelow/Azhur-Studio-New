@@ -163,7 +163,7 @@ export function FloatingContactWidget({ onOpenCalculator: _ }: FloatingContactWi
 
                 {/* Telegram */}
                 <a
-                  href="https://t.me/+79253131799"
+                  href="https://t.me/OlegAzhur"
                   target="_blank"
                   rel="noopener noreferrer"
                   onClick={() => reachMetrikaGoal('contact_telegram')}

@@ -20,6 +20,11 @@ export function HeroBlock({ onOpenCalculator }: HeroBlockProps) {
     window.open('https://wa.me/79253131799?text=' + encodeURIComponent('Здравствуйте! Хочу узнать стоимость натяжного потолка.'), '_blank');
   };
 
+  const handleTelegramClick = () => {
+    reachMetrikaGoal('contact_telegram');
+    window.open('https://t.me/OlegAzhur', '_blank');
+  };
+
   return (
     <section id="hero" className="relative min-h-[90svh] flex items-center bg-[#FAF9F6] pt-24 pb-16 lg:pt-32 lg:pb-24 border-b border-stone-200/80 overflow-hidden">
       
@@ -86,30 +91,43 @@ export function HeroBlock({ onOpenCalculator }: HeroBlockProps) {
               ))}
             </motion.div>
 
-            {/* CTA Action Buttons: Clear hierarchy (Primary + Secondary), refined mobile ergonomics */}
+            {/* CTA Action Buttons: Clear hierarchy (Primary + Messenger options), refined mobile ergonomics */}
             <motion.div
               initial={{ opacity: 0, y: 15 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5, delay: 0.3 }}
-              className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 max-w-xl"
+              className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 max-w-2xl"
             >
               <button
                 type="button"
                 onClick={() => onOpenCalculator('Натяжные потолки')}
-                className="w-full sm:flex-1 h-13 bg-brand-red hover:bg-brand-red-hover text-white font-semibold text-sm sm:text-base px-6 rounded-xl shadow-sm transition-all flex items-center justify-center gap-2.5 cursor-pointer whitespace-nowrap active:scale-[0.99]"
+                className="w-full sm:w-auto sm:min-w-[215px] h-13 bg-brand-red hover:bg-brand-red-hover text-white font-semibold text-sm sm:text-base px-6 rounded-xl shadow-sm transition-all flex items-center justify-center gap-2.5 cursor-pointer whitespace-nowrap active:scale-[0.99]"
               >
                 <Calculator className="w-4.5 h-4.5 shrink-0" />
                 <span>Рассчитать смету</span>
               </button>
 
-              <button
-                type="button"
-                onClick={handleWhatsAppClick}
-                className="w-full sm:flex-1 h-13 bg-white hover:bg-stone-50 text-gray-800 border border-stone-200/90 hover:border-emerald-500/50 hover:text-emerald-700 font-semibold text-sm sm:text-base px-6 rounded-xl shadow-2xs transition-all flex items-center justify-center gap-2.5 cursor-pointer whitespace-nowrap active:scale-[0.99]"
-              >
-                <MessageSquare className="w-4.5 h-4.5 text-emerald-600 shrink-0" />
-                <span>Написать в WhatsApp</span>
-              </button>
+              <div className="grid grid-cols-2 sm:flex items-center gap-2.5 sm:gap-3">
+                <button
+                  type="button"
+                  onClick={handleTelegramClick}
+                  className="h-13 bg-white hover:bg-sky-50/60 text-gray-800 border border-stone-200/90 hover:border-sky-500/50 hover:text-sky-700 font-semibold text-sm sm:text-base px-4 sm:px-5 rounded-xl shadow-2xs transition-all flex items-center justify-center gap-2 cursor-pointer whitespace-nowrap active:scale-[0.99]"
+                >
+                  <svg className="w-4 h-4 fill-sky-500 shrink-0" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm4.64 6.8c-.15 1.58-.8 5.42-1.13 7.19-.14.75-.42 1-.68 1.03-.58.05-1.02-.38-1.58-.75-.88-.58-1.38-.94-2.23-1.5-.99-.65-.35-1.01.22-1.59.15-.15 2.71-2.48 2.76-2.69a.2.2 0 00-.05-.18c-.06-.05-.14-.03-.21-.02-.09.02-1.49.95-4.22 2.79-.4.27-.76.41-1.08.4-.36-.01-1.04-.2-1.55-.37-.63-.2-1.12-.31-1.08-.66.02-.18.27-.36.75-.55 2.92-1.27 4.86-2.11 5.83-2.52 2.78-1.16 3.35-1.36 3.73-1.36.08 0 .27.02.39.12.1.08.13.19.14.27-.01.06.01.24 0 .36z" />
+                  </svg>
+                  <span>Telegram</span>
+                </button>
+
+                <button
+                  type="button"
+                  onClick={handleWhatsAppClick}
+                  className="h-13 bg-white hover:bg-stone-50 text-gray-800 border border-stone-200/90 hover:border-emerald-500/50 hover:text-emerald-700 font-semibold text-sm sm:text-base px-4 sm:px-5 rounded-xl shadow-2xs transition-all flex items-center justify-center gap-2 cursor-pointer whitespace-nowrap active:scale-[0.99]"
+                >
+                  <MessageSquare className="w-4 h-4 text-emerald-600 shrink-0" />
+                  <span>WhatsApp</span>
+                </button>
+              </div>
             </motion.div>
 
           </div>
