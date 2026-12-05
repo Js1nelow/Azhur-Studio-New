@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { assetUrl } from '../utils/assets';
+import { Link } from 'react-router-dom';
 
 export const COOKIE_CONSENT_KEY = 'cookieConsent';
 
@@ -31,14 +31,12 @@ export function CookieBanner() {
       <div className="flex flex-col items-start gap-4 md:flex-row md:items-center md:justify-between">
         <p className="max-w-2xl text-xs sm:text-sm leading-relaxed text-gray-600">
           Мы используем файлы cookie и сервисы веб-аналитики (Яндекс.Метрика) для корректной работы сайта и улучшения пользовательского опыта. Продолжая использовать сайт, вы соглашаетесь с{' '}
-          <a
-            href={assetUrl('privacy.html')}
-            target="_blank"
-            rel="noopener noreferrer"
+          <Link
+            to="/privacy"
             className="text-gray-900 font-semibold underline underline-offset-2 hover:text-brand-red transition-colors"
           >
             Политикой конфиденциальности
-          </a>
+          </Link>
           .
         </p>
         <button 

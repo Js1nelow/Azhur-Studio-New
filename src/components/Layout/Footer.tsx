@@ -1,7 +1,6 @@
 import { Phone, Mail, MapPin } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { Logo } from '../Logo';
-import { assetUrl } from '../../utils/assets';
 
 export function Footer() {
   const currentYear = new Date().getFullYear();
@@ -97,14 +96,12 @@ export function Footer() {
               Для дизайнеров
             </Link>
             <span>•</span>
-            <a
-              href={assetUrl('privacy.html')}
-              target="_blank"
-              rel="noopener noreferrer"
+            <Link
+              to="/privacy"
               className="hover:text-gray-900 transition-colors underline"
             >
               Политика конфиденциальности
-            </a>
+            </Link>
           </div>
         </div>
 

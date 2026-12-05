@@ -1,5 +1,5 @@
 import React from 'react';
-import { assetUrl } from '../utils/assets';
+import { Link } from 'react-router-dom';
 
 interface PrivacyConsentProps {
   checked: boolean;
@@ -19,14 +19,14 @@ export function PrivacyConsent({ checked, onChange, className = '' }: PrivacyCon
       />
       <span>
         Нажимая кнопку, вы соглашаетесь на обработку персональных данных в соответствии с{' '}
-        <a 
-          href={assetUrl('privacy.html')}
+        <Link 
+          to="/privacy"
           target="_blank" 
           rel="noopener noreferrer"
           className="text-gray-900 underline underline-offset-2 hover:text-brand-red font-medium transition-colors whitespace-nowrap"
         >
           Политикой&nbsp;конфиденциальности
-        </a>
+        </Link>
         .
       </span>
     </label>

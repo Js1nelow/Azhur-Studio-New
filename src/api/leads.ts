@@ -3,7 +3,7 @@ export const API_ENDPOINT = "https://YOUR_DOMAIN.beget.tech/send.php";
 export const COUNTER_ID: string | number =
   (typeof window !== 'undefined' &&
     (window as unknown as { COUNTER_ID?: string | number }).COUNTER_ID) ||
-  "COUNTER_ID";
+  "111296243";
 
 export interface LeadPayload {
   name?: string;
