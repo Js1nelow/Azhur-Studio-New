@@ -8,4 +8,5 @@ Allow: /
 User-agent: Googlebot
 Allow: /
 
-Sitemap: https://js1nelow.github.io/Azhur-Studio-New/sitemap.xml
+Sitemap: https://xn--80aifj4ajhigd.xn--p1ai/sitemap.xml
+Host: https://xn--80aifj4ajhigd.xn--p1ai

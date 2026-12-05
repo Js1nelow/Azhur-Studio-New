@@ -33,7 +33,7 @@ jobs:
 
       - name: Build static frontend for GitHub Pages
         env:
-          VITE_BASE_PATH: /Azhur-Studio-New/
+          VITE_BASE_PATH: /
         run: |
           npx vite build
           cp dist/index.html dist/404.html
