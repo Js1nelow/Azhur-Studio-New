@@ -3,7 +3,7 @@ export const API_ENDPOINT = "https://functions.yandexcloud.net/d4e1rhnmikr09ie51
 export const COUNTER_ID: string | number =
   (typeof window !== 'undefined' &&
     (window as unknown as { COUNTER_ID?: string | number }).COUNTER_ID) ||
-  "111296243";
+  "114895852";
 
 export interface LeadPayload {
   name?: string;
