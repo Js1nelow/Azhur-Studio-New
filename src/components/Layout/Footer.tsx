@@ -1,6 +1,7 @@
 import { Phone, Mail, MapPin } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { Logo } from '../Logo';
+import { reachMetrikaGoal } from '../YandexMetrika';
 
 export function Footer() {
   const currentYear = new Date().getFullYear();
@@ -61,13 +62,13 @@ export function Footer() {
             <ul className="space-y-2.5 text-xs">
               <li className="flex items-center gap-2">
                 <Phone size={14} className="text-brand-red shrink-0" />
-                <a href="tel:+74959713123" className="text-gray-900 font-semibold hover:text-brand-red transition-colors">
+                <a href="tel:+74959713123" onClick={() => reachMetrikaGoal('contact_phone')} className="text-gray-900 font-semibold hover:text-brand-red transition-colors">
                   +7 (495) 971-31-23
                 </a>
               </li>
               <li className="flex items-center gap-2">
                 <Phone size={14} className="text-brand-red shrink-0" />
-                <a href="tel:+79253131799" className="text-gray-900 font-semibold hover:text-brand-red transition-colors">
+                <a href="tel:+79253131799" onClick={() => reachMetrikaGoal('contact_phone')} className="text-gray-900 font-semibold hover:text-brand-red transition-colors">
                   +7 (925) 313-17-99
                 </a>
               </li>
